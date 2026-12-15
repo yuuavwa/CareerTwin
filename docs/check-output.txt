@@ -1,0 +1,32 @@
+test_aliases_canonical (test_security.SecurityTests.test_aliases_canonical) ... ok
+test_backup_cli (test_security.SecurityTests.test_backup_cli) ... ok
+test_model_failure_propagates_without_fallback_claim (test_security.SecurityTests.test_model_failure_propagates_without_fallback_claim) ... ok
+test_patent_ids_redacted_in_resume_and_tools (test_security.SecurityTests.test_patent_ids_redacted_in_resume_and_tools) ... ok
+test_private_code_cannot_be_promoted_without_repo_permission (test_security.SecurityTests.test_private_code_cannot_be_promoted_without_repo_permission) ... ok
+test_rate_buckets_do_not_clear_other_periods (test_security.SecurityTests.test_rate_buckets_do_not_clear_other_periods) ... ok
+test_secret_and_binary_filter (test_security.SecurityTests.test_secret_and_binary_filter) ... ok
+test_private_is_not_public (test_stage1.ArchiveTests.test_private_is_not_public) ... ok
+test_resume_is_complete (test_stage1.ArchiveTests.test_resume_is_complete) ... ok
+test_seed_and_schema_idempotent (test_stage1.ArchiveTests.test_seed_and_schema_idempotent) ... ok
+test_import_path_and_defaults (test_stage2.WorkflowTests.test_import_path_and_defaults) ... ok
+test_password_and_session (test_stage2.WorkflowTests.test_password_and_session) ... ok
+test_resume_snapshot (test_stage2.WorkflowTests.test_resume_snapshot) ... ok
+test_review_publish_rollback (test_stage2.WorkflowTests.test_review_publish_rollback) ... ok
+test_fts_chinese_and_tool_policy (test_stage3.RetrievalTests.test_fts_chinese_and_tool_policy) ... ok
+test_github_safe_incremental (test_stage3.RetrievalTests.test_github_safe_incremental) ... ok
+test_graph_and_revocation (test_stage3.RetrievalTests.test_graph_and_revocation) ... ok
+test_agent_tool_cap_and_invalid_tool (test_stage4.IntelligenceTests.test_agent_tool_cap_and_invalid_tool) ... ok
+test_budget_and_rate_limits (test_stage4.IntelligenceTests.test_budget_and_rate_limits) ... ok
+test_deterministic_score_and_unknown (test_stage4.IntelligenceTests.test_deterministic_score_and_unknown) ... ok
+test_model_invalid_citations (test_stage4.IntelligenceTests.test_model_invalid_citations) ... ok
+test_model_malformed_and_evidence_revocation (test_stage4.IntelligenceTests.test_model_malformed_and_evidence_revocation) ... ok
+test_session_isolation_and_multiturn (test_stage4.IntelligenceTests.test_session_isolation_and_multiturn) ... ok
+test_valid_model_result_and_retrieval_sources (test_stage4.IntelligenceTests.test_valid_model_result_and_retrieval_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.692s
+
+OK
+Frontend source checks passed (JSON/routes/components/security). Not a compiler/build test.
+PENDING: HTTP integration tests require backend/requirements.txt
+PENDING: H5 / WeChat builds require npm install in frontend/

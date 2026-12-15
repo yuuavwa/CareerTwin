@@ -1,0 +1,27 @@
+name: CareerTwin checks
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: PYTHONPATH=backend python -m unittest discover -s backend/tests -v
+      - run: PYTHONPATH=backend python -m unittest discover -s backend/integration_tests -v
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run typecheck && npm run build:h5 && npm run build:mp-weixin
+        working-directory: frontend
+      - run: cp .env.example .env
+      - run: docker compose config -q
+      - run: docker compose build

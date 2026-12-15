@@ -1,0 +1,17 @@
+{
+  "search": {
+    "p50_ms": 7.19,
+    "p95_ms": 8.09
+  },
+  "resume": {
+    "p50_ms": 4.44,
+    "p95_ms": 5.89
+  },
+  "kind": "synthetic_local_store_only",
+  "records": 1000,
+  "python": "3.12.3",
+  "cpu_visible": 8,
+  "peak_rss_mib": 19.49,
+  "database_mib": 4.43,
+  "limitations": "No HTTP, no model, no real material, not a 2C4G machine"
+}
