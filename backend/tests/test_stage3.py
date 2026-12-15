@@ -37,3 +37,18 @@ class RetrievalTests(test_stage1.Fixture):
         self.assertEqual(run_tool(self.store,'search_code',{'query':'hello'}),[])
         third=analyze_snapshot(self.store,repo,'b'*40,{},Settings())
         self.assertEqual(third['removed'],['src/main.py'])
+
+    def test_large_tool_results_keep_valid_items_and_resume_directory(self):
+        import json
+        for i in range(20):
+            self.store.save(kind='work_project',title=f'项目{i}',body='公开摘要'*500,
+                            data={'summary':'项目摘要'},visibility='public',status='published')
+        directory=run_tool(self.store,'get_resume',{})
+        self.assertEqual(len(directory['records']),len(self.store.resume()['records']))
+        self.assertNotIn('preview',directory)
+        projects=run_tool(self.store,'list_projects',{},max_size=900)
+        self.assertTrue(projects['truncated'])
+        self.assertTrue(projects['items'])
+        self.assertTrue(all('id' in item for item in projects['items']))
+        self.assertLessEqual(len(json.dumps(projects,ensure_ascii=False)),900)
+        self.assertNotIn('preview',projects)

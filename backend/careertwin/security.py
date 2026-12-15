@@ -59,7 +59,28 @@ def reserve_budget(store, settings, tokens):
     with store.write_lock, store.connect() as db:
         db.execute('INSERT OR IGNORE INTO usage(day) VALUES(?)',(day,))
         usage = db.execute('SELECT * FROM usage WHERE day=?',(day,)).fetchone()
-        if usage['calls']>=settings.daily_calls or usage['tokens']+tokens>settings.daily_tokens:
-            raise PermissionError('今日模型调用预算已用完')
+        if usage['calls']>=settings.daily_calls:
+            raise PermissionError('今日模型调用次数已达上限，每日 UTC 00:00 重置')
+        if usage['tokens']+tokens>settings.daily_tokens:
+            raise PermissionError('今日模型 token 预算不足，请管理员调整日预算或等待 UTC 00:00 重置')
         # Reserve conservatively before request, including failed requests; no overspend race.
         db.execute('UPDATE usage SET calls=calls+1,tokens=tokens+? WHERE day=?',(tokens,day))
+
+    return day
+
+
+def settle_budget(store, day, reserved, usage):
+    """Release only this successful request's unused reservation, once.
+
+    Missing/invalid upstream usage and failed requests retain the reservation.
+    The original UTC day is retained even if the response arrives after midnight.
+    """
+    if not isinstance(usage,dict): return
+    values=[usage.get(k) for k in ('prompt_tokens','completion_tokens','total_tokens')]
+    if any(type(v) is not int or v<0 for v in values): return
+    prompt,completion,total=values
+    if total!=prompt+completion or total>reserved: return
+    refund=reserved-total
+    with store.write_lock,store.connect() as db:
+        db.execute('UPDATE usage SET tokens=tokens-? WHERE day=? AND tokens>=?',
+                   (refund,day,reserved))
